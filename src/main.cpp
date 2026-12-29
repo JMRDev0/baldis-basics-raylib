@@ -8,6 +8,22 @@ int main()
 
     InitWindow(screen_width, screen_height, "Baldi's Basics - Raylib");
 
+    //Model school = LoadModel("assets/school.obj");
+    const char *school_paths[]=
+    {
+        "assets/Mesh/Combined Mesh (root_ scene).obj",
+        "assets/Mesh/Combined Mesh (root_ scene) #24416.obj",
+        "assets/Mesh/Combined Mesh (root_ scene) 2.obj",
+        "assets/Mesh/Combined Mesh (root_ scene) 3.obj",
+        "assets/Mesh/Combined Mesh (root_ scene) 4.obj",
+        "assets/Mesh/Combined Mesh (root_ scene) 5.obj",
+    };
+    Model school_parts[6];
+    for(int i = 0; i < 6; i++)
+    {
+        school_parts[i] = LoadModel(school_paths[i]);
+    }
+
     Player player;
     player_init(player);
 
@@ -22,16 +38,23 @@ int main()
             ClearBackground(RAYWHITE);
 
             BeginMode3D(player.camera);
-                DrawPlane(Vector3{0.0f, 0.0f, 0.0f}, Vector2{32.0f, 32.0f}, LIGHTGRAY);
-                DrawCube(Vector3{-16.0f, 2.5f, 0.0f}, 1.0f, 5.0f, 32.0f, BLUE);
-                DrawCube(Vector3{16.0f, 2.5f, 0.0f}, 1.0f, 5.0f, 32.0f, LIME);
-                DrawCube(Vector3{0.0f, 2.5f, 16.0f}, 32.0f, 5.0f, 1.0f, GOLD);
+                //DrawModel(school, Vector3{0.0f, 0.0f, 0.0f}, 1.0f, GRAY);
+                //DrawBoundingBox(GetModelBoundingBox(school), RED);
+                for(int i = 0; i < 6; i++)
+                {
+                    DrawModel(school_parts[i], Vector3{0.0f, 0.0f, 0.0f}, 1.0f, GRAY);
+                }
             EndMode3D();
 
             DrawText("WASD + Mouse to move", 10, 10, 20, BLACK);
         EndDrawing();
     }
 
+    //UnloadModel(school);
+    for(int i = 0; i < 6; i++)
+    {
+        UnloadModel(school_parts[i]);
+    }
     CloseWindow();
     return 0;
 }
