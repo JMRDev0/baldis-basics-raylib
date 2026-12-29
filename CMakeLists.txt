@@ -7,5 +7,5 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 find_package(raylib REQUIRED)
 
-add_executable(baldi src/main.cpp)
+add_executable(baldi src/main.cpp src/player.cpp)
 target_link_libraries(baldi PRIVATE raylib)
